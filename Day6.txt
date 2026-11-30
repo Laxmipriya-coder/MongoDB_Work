@@ -1,0 +1,46 @@
+1.  WAQTD the annual salary of the employee whose name is SMITH.
+---> db.emp.find({ename:"smith"},{ename:1,_id:0,sal:1,annual_salary:{$multiply:["$sal",12]}});
+
+2. WAQTD name of the employees working as CLERK.
+--->db.emp.find({job:"clerk"},{ename:1,_id:0});
+
+3.  WAQTD salary of the employees who are working as SALESMAN.
+--->db.emp.find({job:"salesman"},{sal:1,_id:0}); 
+
+4. WAQTD details of the employees who earn more than 2000.
+--->db.emp.find({sal:{$gt:2000}},{_id:0});
+
+5.WAQTD details of the employee whose name is JONES.
+--->db.emp.find({ename:"jones"},{_id:0});
+
+6. WAQTD details of the employees who were hired after 01JAN-81.
+--->db.emp.find({hiredate:{$gt:ISODate(1981-01-01)}},{_id:0});
+
+7.WAQTD name and salary along with annual salary if the salary is more than 1200. 
+--->db.emp.find({sal:{$gt:1200}},{ename:1,sal:1,_id:0,annual_salary:{$multiply:["$sal",12]}});
+
+8. WAQTD employee number of the employees who are working in department 30.
+--->db.emp.find({deptno:30},{empno:1,_id:0});
+
+9.WAQTD employee name and hiredate of employees hired before 1981. 
+--->db.emp.find({hiredate:{$lt:ISODate("1981-12-31")}},{ename:1,_id:0,hiredate:1});
+
+10. WAQTD details of the employees working as MANAGER.
+--->db.emp.find({job:"manager"},{_id:0});
+
+11. WAQTD name and salary of employees who earn a commission of 1400. 
+--->db.emp.find({comm:1400},{_id:0,ename:1,sal:1});
+
+##Doubt
+12. WAQTD details of employees having commission greater than their salary. 
+--->db.emp.find({sal:{$gt:"$comm"}},{_id:0});
+
+
+13. WAQTD employee number of employees hired before the year 1987.
+--->db.emp.find({hiredate:{$lt:ISODate("1987-01-01")}},{empno:1,_id:0});
+
+14. WAQTD details of employees working as ANALYST. 
+--->db.emp.find({job:"analyst"},{_id:0});
+
+15. WAQTD details of employees earning more than 2000 rupees per month.
+--->db.emp.find({sal:{$gt:2000}},{_id:0});
