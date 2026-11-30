@@ -340,3 +340,6 @@ To avoid or operator we use $in
     ]
 },{_id:0})
 
+
+
+# Aggregate Function
