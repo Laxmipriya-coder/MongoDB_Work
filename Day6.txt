@@ -1,4 +1,6 @@
-1.  WAQTD the annual salary of the employee whose name is SMITH.
+### COMPARISON OPERATOR ###
+
+1. WAQTD the annual salary of the employee whose name is SMITH.
 ---> db.emp.find({ename:"smith"},{ename:1,_id:0,sal:1,annual_salary:{$multiply:["$sal",12]}});
 
 2. WAQTD name of the employees working as CLERK.

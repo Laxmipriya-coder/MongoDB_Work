@@ -1,0 +1,50 @@
+# Data Type
+
+$exists
+$type
+
+### $exists ###
+db.student.insertMany(
+    [
+        {_id:1,sname:"laxmi",age:22,skills:["HTML","CSS","JavaScript"]},
+        {_id:2,sname:"manu",age:23}
+    ]
+)
+
+
+to find the skill field is exist in which user name 
+--->db.student.find({skills:{$exists:true}});
+
+to insert data 
+--->db.student.insertOne({_id:5,sname:"sudha",skills:"undefined",address:{
+    city:"BBSR",
+    state:"Odisha"
+}});
+
+### $types ###
+-------------------------------------------------------
+null data type
+
+--->db.student.find({skills:{$type:"null"}});
+-----------------------------------------------------------------
+string data type
+
+--->db.student.find({sname:{$type:"string"}});
+or
+--->db.student.find({sname:{$type:2}});
+--------------------------------------------------------------------
+object data type
+
+--->db.student.find({address:{$type:"object"}});
+or
+--->db.student.find({address:{$type:3}});
+-----------------------------------------------------------------------
+array data type
+
+--->db.student.find({skills:{$type:4}});
+or
+--->db.student.find({skills:{$type:"array"}});
+------------------------------------------------------------------------
+undefined data type
+
+--->db.student.find({skills:{$type:"undefined"}});
