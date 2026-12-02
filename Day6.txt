@@ -35,7 +35,7 @@
 
 ##Doubt
 12. WAQTD details of employees having commission greater than their salary. 
---->db.emp.find({sal:{$gt:"$comm"}},{_id:0});
+--->db.emp.find({comm : {$gt : "$sal"}})
 
 
 13. WAQTD employee number of employees hired before the year 1987.

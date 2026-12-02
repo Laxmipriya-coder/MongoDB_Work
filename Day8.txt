@@ -1,0 +1,44 @@
+To compare the one field with another we user
+$expr
+--------------------------------------------------------------------------
+WAQTD details of employees having commission greater than their salary. 
+--->db.emp.find({$expr:{$gt:['$comm','$sal']}},{ename:1,sal:1,comm:1,_id:0});
+
+WAQTD details of employees having mgr greater than their empno.
+--->db.emp.find({$expr:{$gt:['$mgr','$empno']}},{ename:1,empno:1,mgr:1,_id:0});
+
+WAQTD details of employees having mgr less than their empno.
+--->db.emp.find({$expr:{$lt:['$mgr','$empno']}},{ename:1,empno:1,mgr:1,_id:0});
+
+WAQTD details of employees having annual_salary greater than 12000
+--->db.emp.find({$expr:{$gt:[{$multiply:['$sal',12]},12000]}},{ename:1,_id:0,annual_salary:{$multiply:['$sal',12]}})
+
+WAQTD details of employees having annual_salary greater than 50000
+--->db.emp.find({$expr:{$gt:[{$multiply:['$sal',12]},50000]}},{ename:1,_id:0,annual_salary:{$multiply:['$sal',12]}});
+
+WAQTD details of the employees half month of salary greater than 1200
+--->db.emp.find({$expr:{$gt:[{$divide:['$sal',2]},1200]}},{ename:1,sal:1,_id:0,half_month_salary:{$divide:['$sal',2]}})
+
+WAQTD details of the employees quarterly salary greater than 800
+--->db.emp.find({},{ename:1,sal:1,_id:0,quarterly_salary:{}});
+
+
+$mod
+---------------------------------------------------------------------------------------------
+WAQTD THE ENAME OF THE EMPLOYEE WHOSE EMPLOYEE NUMBER IS ODD
+--->db.emp.find({empno:{$mod:[2,1]}},{ename:1,empno:1,_id:0});
+
+WAQTD THE ENAME OF THE EMPLOYEE WHOSE EMPLOYEE NUMBER IS EVEN
+--->db.emp.find({empno:{$mod:[2,0]}},{ename:1,empno:1,_id:0});
+
+
+$where
+----------------------------------------------------------------------
+WAQTD THE ENAME WHERE SAL IS GREATER THAN 2000
+--->db.emp.find({$where:function(){return this.sal > 2000}},{ename:1,sal:1,_id:0})
+
+AQTD THE ENAME WHERE SAL IS LESS THAN 3000
+--->db.emp.find({$where:function(){return this.sal <3000}},{ename:1,sal:1,_id:0})
+
+WADTS THE DETAILS OF EMP WHOSE NAME IS KING
+--->db.emp.find({$where:function(){return this.ename == 'king'}},{_id:0})
