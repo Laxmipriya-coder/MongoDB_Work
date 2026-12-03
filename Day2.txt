@@ -1,0 +1,28 @@
+CRUD Operation
+--------------------------
+Use the flipkart database. 
+1. Display all documents from the products collection using find().
+--->db.products.find();
+
+2. Display all documents from the users collection. 
+--->db.users.find();
+
+3. Find all products whose brand is Samsung. 
+--->db.products.find({brand:"Samsung"});
+
+4. Find all products whose price is 25000. 
+--->db.products.find({price:25000});
+
+5. Find one product whose brand is HP using findOne().
+--->db.products.findOne({price:25000});
+
+6. Find one user whose city is Chennai.
+--->db.users.find({city:"Chennai"});
+
+7. Search for a product whose brand is Apple. 
+--->db.products.find({brand:"Apple"});
+
+8. Find all orders placed by a particular user.
+--->db. 
+9. Find one order with a specific order ID. 
+10. Compare the output of find() and findOne().

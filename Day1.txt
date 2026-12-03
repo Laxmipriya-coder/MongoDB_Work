@@ -1,0 +1,133 @@
+Introduction Of Mongodb and Collection
+----------------------------------------------------
+Task 1: Hospital Management System
+
+Database: hospitalDB 
+hospitalDB (Database)            
+├── patients (Collection)            
+├── doctor details (Collection)            
+├── appointments (Collection)            
+└── medical_records (Collection) 
+
+Tasks: 1. Create the database and all 4 collections. 
+2. Display all collections. 
+3. Rename patients to patient_details. 
+4. Rename doctor details to doctors. 
+5. Delete appointments. 
+6. Delete medical_records.
+
+Query
+---------
+1.Create the database and all 4 collections.
+
+use hospitalDB 
+--->db.createCollection("patients");
+--->db.createCollection("doctor details");
+--->db.createCollection("appointments");
+--->db.createCollection("medical_records");
+
+2.Display all collections.
+--->show collections;
+or
+--->show tables
+
+3.Rename patients to patient_details
+--->db.getCollection("patients").renameCollection("patient_details");
+
+4.Rename doctor details to doctors.
+--->db.getCollection("doctor details").renameCollection("doctors");
+
+5.Delete appointments.
+--->db.appointments.drop();
+
+6.Delete medical_records.
+--->db.getCollection("medical_records").drop;
+
+---------------------------------------------------------------------------------
+Task 2: Banking Management System
+Database: bankDB
+
+bankDB (Database)            
+├── customers(Collection)            
+├── account details (Collection)            
+├── transactions(Collection)            
+└── loan_details(Collection) 
+
+Tasks: 1. Create the database and all 4 collections.
+2. Display all collections. 
+3. Rename customers to bank_customers. 
+4. Rename account details to accounts. 
+5. Delete transactions. 
+6. Delete loan_details.
+
+Query
+---------
+1.Create the database and all 4 collections.
+
+use hospitalDB 
+--->db.createCollection("customers ");
+--->db.createCollection("account details");
+--->db.createCollection("transactions ");
+--->db.createCollection("loan_details");
+
+2.Display all collections.
+--->show collections;
+or
+--->show tables
+
+3.Rename customers to bank_customers.
+--->db.getCollection("customers").renameCollection("bank_customers");
+
+4.Rename account details to accounts.
+--->db.getCollection("account details").renameCollection("account");
+
+5.Delete transactions.
+--->db.transactions.drop();
+
+6.Delete medical_records.
+--->db.getCollection("loan_details").drop;
+----------------------------------------------------
+
+Task 2: Food Delivery Management System
+Database: foodDeliveryDB
+
+foodDeliveryDB (Database)            
+├── restaurants (Collection)            
+├── food items (Collection)            
+├── customer_details (Collection)            
+└── delivery orders (Collection) 
+
+Tasks: 1. Create the database and all 4 collections. 
+2. Display all collections. 
+3. Rename restaurants to restaurant_details. 
+4. Rename food items to menu_items. 
+5. Delete customer_details. 
+6. Delete delivery orders.
+
+Query
+---------
+1.Create the database and all 4 collections.
+
+use foodDeliveryDB
+--->db.createCollection("restaurants");
+--->db.createCollection("food items");
+--->db.createCollection("customer_details");
+--->db.createCollection("delivery orders ");
+
+2.Display all collections.
+--->show collections;
+or
+--->show tables
+
+3.Rename restaurants to restaurant_details. 
+--->db.getCollection("restaurants").renameCollection("restaurant_details");
+
+4.Rename food items to menu_items.
+--->db.getCollection("food items ").renameCollection("menu_items");
+
+5.Delete customer_details.
+--->db.customer_details.drop();
+
+6.Delete delivery orders .
+--->db.getCollection("delivery orders").drop;
+----------------------------------------------------

@@ -1,0 +1,40 @@
+Regular Expression
+------------------------------------------------------------------------------
+It starts with two forward slash //
+
+^ - starts with
+$ - ends with 
+. - one or more character
+* -zero or more character
+() - grouping 
+| - or
+[] -set character
+
+1. WAQTD THE ENAME AND SALARY OF THE EMPLOYEE WHOSE NAME STARTS WITH A
+--->db.emp.find({ename:/^a/},{ename:1,sal:1,_id:0})
+
+2.WAQTD THE ENAME AND SALARY OF THE EMPLOYEE WHOSE NAME ENDS WITH S
+--->db.emp.find({ename:/s$/},{ename:1,sal:1,_id:0});
+
+3.WAQTD THE ENAME AND SALARY OF THE EMPLOYEE WHOSE NAME CONTAINS A 
+--->db.emp.find({ename:{$regex:/a/}},{ename:1,sal:1,_id:0});
+
+4.WAQTD THE ENAME AND SAL OF THE EMPLOYEE IN WHICH THE SECOND CHARACTER IS A
+--->db.emp.find({ename:{$regex:/^.a/}},{ename:1,_id:0,sal:1})
+
+5.WAQTD THE ENAME AND SAL OF THE EMPLOYEE IN WHOSE NAME CONTAIN EXACTLY 4 CHARACTER
+--->db.emp.find({ ename: { $regex: /^....$/ } },{ ename: 1, sal: 1, _id: 0 })
+
+6.WAQTD THE ENAME AND SAL OF THE EMPLOYEE IN WHOSE NAME STARTS WITH A OR S
+--->db.emp.find({ename:/^(a|s)/},{ename:1,sal:1,_id:0})
+or
+--->db.emp.find({$or:[{ename:/^a/},{ename:/^s/}]},{ename:1,sal:1,_id:0})
+
+7.WAQTD THE ENAME AND SAL OF THE EMPLOYEE IN WHOSE NAME STARTS WITH A to ID
+--->db.emp.find({ename:/^[a-i]/},{ename:1,sal:1,_id:0});
+
+8.WAQTD THE ENAME AND SAL OF THE EMPLOYEE IN WHOSE NAME STARTS WITH VOWEL
+--->db.emp.find({ename:/^[aeiou]/},{ename:1,sal:1,_id:0})
+
+9.WAQTD THE ENAME AND SAL OF THE EMPLOYEE IN WHOSE NAME STARTS WITH CONSONATS
+--->db.emp.find({ename:/^[^aeiou]/},{ename:1,sal:1,_id:0})
