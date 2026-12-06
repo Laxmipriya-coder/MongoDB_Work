@@ -1,0 +1,50 @@
+QUERY PREDICATE OPERATOR
+--------------------------------------------------------------
+$all
+
+The $all operator selects documents where an array contains all 
+the specified elements, regardless of their order.
+
+WAQTD THE STUDNENT DETAILS WHO HAVE SKILLS IN HTML,CSS ? 
+--->db.student.find({skills:{$all:['HTML','CSS']}});
+
+WAQTD THE STUDNENT DETAILS WHO HAVE SKILLS IN HTML,Java ? 
+--->db.student.find({skills:{$all:['Java','Python']}});
+
+---------------------------------------------------------------------------------
+
+$elemMatch
+The $elemMatch operator selects documents where at least one array 
+element satisfies all the specified conditions.
+
+WAQTD THE STUDNENT WHO HAVE SKILLS IN HTML AND AGE 23
+Student data inserted
+--->db.std.insertMany([
+  {
+    _id:1,
+    name: "Rahul",
+    marks: [
+      { subject: "Math", score: 85 },
+      { subject: "Science", score: 90 }
+    ]
+  },
+  {
+    _id:2,
+    name: "Priya",
+    marks: [
+      { subject: "Math", score: 65 },
+      { subject: "Science", score: 95 }
+    ]
+  }
+]);
+
+--->db.std.find({marks:{$elemMatch:{subject:"Math",score:{$gt:80}}}});
+
+-----------------------------------------------------------------------
+
+$size
+The $size operator selects documents where an array contains
+an exact number of elements.
+
+WAQTD THE DETAILS OF THE STUDNENT WHO HAVE EXACTLY 3 SKILLS
+--->db.student.find({skills:{$size:3}});
