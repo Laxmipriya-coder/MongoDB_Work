@@ -1,0 +1,83 @@
+aggregate()
+--------------------------------------------------------------
+$addFields 
+it creates a new field in existing document it doesn't affect original document
+it affect only result table
+
+
+--->db.emp.aggregate({
+    $addFields:{
+        dummy:"Hii",
+        test:"Manual Test"
+    }
+})
+
+
+WAQTD DETAILS OF ALL EMPLOYEES ALONG WITH ANNUAL SALARY
+--->db.emp.aggregate({
+    $addFields:{
+        annaul_salary:{$multiply:["$sal",12]}
+    }
+});
+
+1. WAQTD DETAILS OF THE EMPLOYEES WHOSE COMMISSION IS NULL
+--->db.emp.aggregate(
+    {
+        $project:{
+            ename:1,
+            sal:1,
+            comm:1,
+            _id:0
+        }
+    },{
+        $match:{comm:{$eq:null}}
+    }
+)
+
+2. 
+--->db.emp.aggregate(
+    {
+        $project:{
+            ename:1,
+            mgr:1,
+            _id:0
+        }
+    },{
+        $match:{mgr:{$eq:null}}
+    }
+)
+
+3. 
+--->db.emp.aggregate(
+    {
+        $project:{
+            ename:1,
+            job:1,
+            deptno:1,
+            _id:0
+        }
+    },{
+        $match:{
+            $and:[{job:"salesman"},{deptno:30}]
+        }
+    }
+)
+
+4. 
+--->db.emp.aggregate(
+    {
+        $project:{
+            ename:1,
+            sal:1,
+            job:1,
+            deptno:1,
+            _id:0
+        }
+    },{
+        $match:{
+            $and:[{job:"salesman"},{deptno:30},{sal:{$gt:1500}}]
+        }
+    }
+)
+
+5.
