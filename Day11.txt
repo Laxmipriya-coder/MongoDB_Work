@@ -34,7 +34,7 @@ WAQTD DETAILS OF ALL EMPLOYEES ALONG WITH ANNUAL SALARY
     }
 )
 
-2. 
+2.  LIST ALL THE EMPLOYEES WHO DON'T HAVE A REPORTING MANAGER
 --->db.emp.aggregate(
     {
         $project:{
@@ -47,7 +47,7 @@ WAQTD DETAILS OF ALL EMPLOYEES ALONG WITH ANNUAL SALARY
     }
 )
 
-3. 
+3. LIST ALL THE SALESMAN IN DEPTNO 30
 --->db.emp.aggregate(
     {
         $project:{
@@ -63,7 +63,7 @@ WAQTD DETAILS OF ALL EMPLOYEES ALONG WITH ANNUAL SALARY
     }
 )
 
-4. 
+4. LIST ALL THE SALESMAN IN DEPTNO 30 AND HAVING SALARY GREATER THAN 1500
 --->db.emp.aggregate(
     {
         $project:{
@@ -80,4 +80,287 @@ WAQTD DETAILS OF ALL EMPLOYEES ALONG WITH ANNUAL SALARY
     }
 )
 
-5.
+5. LIST ALL THE EMPLOYEES WHOSE NAME STARTS WITH 'S' OR 'A'
+--->db.emp.aggregate(
+    {
+        $project:{
+            ename:1,
+            _id:0
+        }
+    },
+    {
+        $match:{
+            ename:/^(s|a)/
+        }
+    }
+)
+
+6. LIST ALL THE EMPLOYEES EXCEPT THOSE WHO ARE WORKING IN DEPT 10 & 20
+--->db.emp.aggregate(
+    {
+        $match:{
+            $and:[
+                {deptno:{$ne:10}},
+                {deptno:{$ne:20}}
+            ]
+        }
+    },
+    {
+        $project:{
+            ename:1,
+            _id:0,
+            deptno:1
+        }
+    }
+)
+
+7. LIST THE EMPLOYEES WHOSE NAME DOES NOT START WITH 'S'
+--->db.emp.aggregate(
+    {
+        $match:{
+            ename:{$regex:/^[^s]/}
+        }
+    },
+    {
+        $project:{
+            ename:1,
+            _id:0
+        }
+    }
+)
+
+8. LIST ALL THE EMPLOYEES WHO ARE HAVING REPORTING MANAGERS IN DEPT 10
+--->db.emp.aggregate(
+    {
+        $match:{
+            $and:[
+                {mgr:{$ne:null}},
+                {deptno:10}
+            ]
+        }
+    },
+    {
+        $project:{
+            ename:1,
+            mgr:1,
+            deptno:1,
+            _id:0
+        }
+    }
+)
+
+9. LIST ALL THE EMPLOYEES WHOSE COMMISSION IS NULL AND WORKING AS CLERK
+--->db.emp.aggregate(
+    {
+        $match:{
+            $and:[
+                {comm:null},
+                {job:"clerk"}
+            ]
+        }
+    },
+    {
+        $project:{
+            ename:1,
+            comm:1,
+            job:1,
+            _id:0
+        }
+    }
+)
+
+10. LIST ALL THE EMPLOYEES WHO DON'T HAVE A REPORTING MANAGER IN DEPT 10 OR 30
+--->db.emp.aggregate(
+    {
+        $match:{
+            $and:[
+                {mgr:{$eq:null}},
+                {$or:[{deptno:10},{deptno:30}]}
+            ]
+        }
+    },
+    {
+        $project:{
+            ename:1,
+            mgr:1,
+            deptno:1,
+            _id:0
+        }
+    }
+)
+
+11. LIST ALL THE SALESMAN IN DEPT 30 WITH SALARY MORE THAN 2450
+--->db.emp.aggregate(
+    {
+        $match:{
+            $and:[
+                {job:"salesman"},
+                {deptno:30},
+                {sal:{$gt:2450}}
+            ]
+        }
+    },
+    {
+        $project:{
+            ename:1,
+            job:1,
+            sal:1,
+            deptno:1,
+            _id:0
+        }
+    }
+)
+
+12. LIST ALL THE ANALYST IN DEPT NUMBER 20 AND HAVING SALARY GREATER THAN 2500
+--->db.emp.aggregate(
+    {
+        $match:{
+            $and:[
+                {job:"analyst"},
+                {deptno:20},
+                {sal:{$gt:2500}}
+            ]
+        }
+    },
+    {
+        $project:{
+            ename:1,
+            job:1,
+            sal:1,
+            deptno:1,
+            _id:0
+        }
+    }
+)
+
+13. LIST ALL THE EMPLOYEES WHOSE NAME STARTS WITH 'M' OR 'J'
+--->db.emp.aggregate(
+    {
+        $match:{
+            $or:[
+                {ename:/^m/},
+                {ename:/^j/}
+            ]
+        }
+    },
+    {
+        $project:{
+            ename:1,
+            _id:0
+        }
+    }
+)
+
+14. LIST ALL THE EMPLOYEES WITH ANNUAL SALARY EXCEPT THOSE WHO ARE WORKING
+IN DEPT 30
+--->db.emp.aggregate(
+    {
+        $match:{
+           deptno:{$ne:30}
+        }
+    },
+    {
+        $project:{
+            ename:1,
+            annaul_salary:{$multiply:["$sal",12]},
+            deptno:1,
+            _id:0
+        }
+    }
+)
+
+15. LIST ALL THE EMPLOYEES WHOSE NAME DOES NOT END WITH 'ES' OR 'R'
+--->db.emp.aggregate(
+    {
+        $match:{
+            ename:{
+                $not:/(es|r)$/
+            }
+        }
+    },
+    {
+        $project:{
+            ename:1,
+            _id:0
+        }
+    }
+)
+
+16. LIST ALL THE EMPLOYEES WHO ARE HAVING REPORTING MANAGERS IN DEPT 10
+--->db.emp.aggregate(
+    {
+        $project:{
+            ename:1,
+            _id:0,
+            mgr:1,
+            deptno:1
+        }
+    },
+    {
+        $match:{
+            $and:[
+                {mgr:{$ne:null}},
+                {deptno:10}
+            ]
+        }
+    }
+)
+
+17. DISPLAY ALL THE EMPLOYEES WHO ARE 'SALESMAN' HAVING 'E' AS THE LAST BUT
+ONE CHARACTER IN ENAME BUT SALARY HAVING EXACTLY 4 CHARACTER
+18. DISPLAY ALL THE EMPLOYEE WHO ARE JOINED AFTER YEAR 81
+--->db.emp.aggregate(
+    {
+        $match:{
+            hiredate:{$gt:ISODate("1981-12-31")}
+        }
+    },
+    {
+        $project:{
+            ename:1,
+            hiredate:1,
+            _id:0
+        }
+    }
+)
+
+19. DISPLAY ALL THE EMPLOYEE WHO ARE JOINED IN FEB
+--->db.emp.aggregate(
+    {
+        $match:{
+           $expr:{
+            $eq:[{$month:"$hiredate"},2]
+           }
+        }
+    },
+    {
+        $project:{
+            ename:1,
+            hiredate:1,
+            _id:0,
+        }
+    }
+)
+
+20. LIST ALL THE EMPLOYEES WHO ARE NOT WORKING AS MANAGERS AND CLERKS IN
+DEPT 10 AND 20 WITH A SALARY IN THE RANGE OF 1000 TO 3000.
+--->db.emp.aggregate(
+    {
+        $match:{
+            $and:[
+                {job:{$nin:["manager","clerk"]}},
+                {deptno:{$in:[10,20]}},
+                {sal:{$gte:1000, $lte:3000}}
+            ]
+        }
+    },
+    {
+        $project:{
+            ename:1,
+            _id:0,
+            job:1,
+            deptno:1,
+            sal:1
+        }
+    }
+)
