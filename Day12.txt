@@ -1,0 +1,78 @@
+Multi Row Function
+
+max
+min
+sum
+avg
+count
+
+db.emp.aggregate(
+    {
+        $group:{
+            _id:null,
+            max_sal:{$max:"$sal"},
+            min_sal:{$min:"$sal"},
+            avg_sal:{$avg:"$sal"},
+            total_sal:{$sum:"$sal"},
+            no_of_doc:{$count:{}},
+            no_of_doc_sum:{$sum:1}
+        }
+    }
+)
+
+
+--->db.emp.aggregate(
+    {
+        $project:{
+            ename:1,
+            sal:1,
+            bonus:{
+                $cond:[
+                    {$gt:["$sal",2500]},
+                    "Eligible",
+                    "Not Eligible"
+                ]
+            }
+        }
+    }
+)
+
+--->db.emp.aggregate(
+    [
+        {
+            $group:{
+                _id:null,
+                no_of_comm:{$sum:}
+                }
+            }
+        }
+    ]
+)
+
+1. 
+--->db.emp.aggregate(
+    {
+        $match:{
+            deptno:10,
+            sal:{$lt:2000}
+        }
+    },
+    {
+        $count:"totalemp"
+    }
+)
+
+2. 
+--->db.emp.aggregate(
+    {
+        $match:{
+            job:"clerk"
+        }
+    },
+    {
+        $group:{
+            _id:null,
+            total_sal:{$sum:"$sal"}
+        }
+    }
+)
