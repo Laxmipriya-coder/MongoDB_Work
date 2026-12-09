@@ -42,14 +42,14 @@ db.emp.aggregate(
         {
             $group:{
                 _id:null,
-                no_of_comm:{$sum:}
-                }
+                no_of_comm:{$sum:{$cond:[{$ne:["$comm",null]},1,0]}},
+                no_of_sal:{$sum:{$cond:[{$ne:["$sal",null]},1,0]}}
+                } 
             }
-        }
     ]
 )
 
-1. 
+1. WAQTD NUMBER OF EMPLOYEES GETTING SALARY LESS THAN 2000 IN DEPTNO 10
 --->db.emp.aggregate(
     {
         $match:{
@@ -58,11 +58,18 @@ db.emp.aggregate(
         }
     },
     {
-        $count:"totalemp"
+        $group:{
+            _id:null,
+            count:{$sum:1}
+        }
     }
 )
 
-2. 
+or
+
+--->
+
+2. WAQTD TOTAL SALARY NEEDED TO PAY EMPLOYEES WORKING AS CLERK
 --->db.emp.aggregate(
     {
         $match:{
@@ -75,4 +82,226 @@ db.emp.aggregate(
             total_sal:{$sum:"$sal"}
         }
     }
+)
+
+3. WAQTD AVERAGE SALARY NEEDED TO PAY ALL EMPLOYEES
+--->db.emp.aggregate(
+    {
+        $group:{
+            _id:null,
+            avg_sal:{$avg:"$sal"}
+        }
+    }
+)
+
+4. WAQTD NUMBER OF EMPLOYEES HAVING 'A' AS THEIR FIRST CHARACTER
+--->db.emp.aggregate([
+    { $match:{ename:/^a/}},
+    {$group:{_id:null,count:{$sum:1}}}])
+
+5. WAQTD NUMBER OF EMPLOYEES WORKING AS CLERK OR MANAGER
+--->db.emp.aggregate([
+    {$match:{
+        $or:[
+            {job:"clerk"},
+            {job:"manager"}
+        ]
+    }},
+    {$group:
+    {_id:null,count:{$sum:1}}}
+]);
+
+6.WAQTD TOTAL SALARY NEEDED TO PAY EMPLOYEES HIRED IN FEB
+--->db.emp.aggregate([
+    {
+        $match: {
+            $expr: {
+                $eq: [{ $month: "$hiredate" }, 2]
+            }
+        }
+    },
+    {
+        $group: {
+            _id: null,
+            totalSalary: { $sum: "$sal" }
+        }
+    }
+])
+
+7.WAQTD NUMBER OF EMPLOYEES REPORTING TO 7839 (MGR)
+--->db.emp.aggregate(
+    [
+        {
+            $match:{
+                mgr:7839
+            }
+        },
+        {
+            $group:{
+                _id:null,
+                count:{$sum:1}
+            }
+        }
+    ]
+)
+
+8.WAQTD NUMBER OF EMPLOYEES GETTING COMISSION IN DEPTNO 30
+--->db.emp.aggregate(
+    [
+        {
+            $match:{
+                $and:[
+                    {comm:{$ne:null}},
+                    {deptno:30}
+                ]
+            }
+        },
+        {
+            $group:{
+                _id:null,
+                count:{$sum:1}
+            }
+        }
+    ]
+)
+
+9.WAQTD AVG SAL , TOTAL SAL , NUMBER OF EMPS AND MAXIMUM SALARY GIVEN TO EMPLOYEES WORKING AS PERSIDENT
+--->db.emp.aggregate(
+    [
+        {
+            $match:{
+                job:"president"
+            }
+        },
+        {
+            $group:{
+                _id:null,
+                total_sal:{$sum : "$sal"},
+                avg_sal:{$avg:"$sal"},
+                count:{$sum:1}
+            }
+        }
+    ]
+)
+
+10.WAQTD NUMBER OF EMPLOYEES HAVING 'A' IN THEIR NAMES 
+--->db.emp.aggregate(
+    [
+        {
+            $match:{
+                ename:/a/
+            }
+        },
+        {
+            $group:{
+                _id:null,
+                count:{$sum:1}
+            }
+        }
+    ]
+)
+
+
+11. WAQTD NUMBER OF EMPLOYEES AND SALARY NEEDED TO PAY THE EMPLOYEE WHO HAVE CONSICUTIVE
+L's IN THEIR NAMES
+--->db.emp.aggregate(
+    [
+        {
+            $match:{
+                ename:/ll/
+            }
+        },
+        {
+            $group:{
+                _id:null,
+                count:{$sum:1},
+                total_sal:{$sum:"$sal"}
+            }
+        }
+    ]
+)
+
+12. WAQTD NUMBER OF DEPARTMENTS PRESENT IN EMPLOYEE TABLE 
+--->
+
+13. WAQTD NUMBER OF EMPLOYEES HAVING CHARACTER '_' IN THEIR NAMES 
+--->db.emp.aggregate(
+    [
+        {
+            $match:{
+                ename:/_/
+            }
+        },
+        {
+            $group:{
+                _id:null,
+                count:{$sum:1}
+            }
+        }
+    ]
+)
+
+14.WAQTD NUMBER OF EMPLOYEES HAVING ATLEAST 2 PERCENTILES IN THEIR NAMES 
+--->db.emp.aggregate(
+    [
+        {
+            $match:{
+                ename:/(.*%).*(%).*/
+            }
+        },
+        {
+            $group:{
+                _id:null,
+                count:{$sum:1}   
+            }
+        }
+    ]
+)
+
+15.WAQTD TOTAL SALARY GIVEN TO EMPLOYEES WORKING AS CLERK IN DEPT 30 
+--->db.emp.aggregate(
+    [
+        {
+            $match:{
+                $and:[
+                    {job:"clerk"},
+                    {deptno:30}
+                ]
+            }
+        },
+        {
+            $group:{
+                _id:null,
+                total_sal:{$sum:"$sal"}
+            }
+        }
+    ]
+)
+
+16.WAQTD MAXIMUM SALARY GIVEN TO THE EMPLOYEES WORKING AS ANALYST 
+--->db.emp.aggregate(
+    [
+        {
+            $match:{
+                job:"analyst"
+            }
+        },
+        {
+            $group:{
+                _id:null,
+                max_sal:{$max:"$sal"}
+            }
+        }
+    ]
+)
+
+17.WAQTD NUMBER OF DISTINCT SALARIES PRESENT IN EMPLOYEE TABLE
+--->db.emp.aggregate(
+    [
+        {
+            $match:{
+                
+            }
+        }
+    ]
 )
