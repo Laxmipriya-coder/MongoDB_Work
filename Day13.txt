@@ -41,7 +41,7 @@ db.emp.aggregate({
     },
     {
         $group:{
-            _id:"deptno",
+            _id:"$deptno",
             count:{$sum:1}
         }
     }
@@ -63,7 +63,7 @@ EXCLUDING THE EMPLOYEES OF DEPTNO 20
     }
 ])
 
-5.
+5.WAQTD NUMBER OF EMPLOYEES HAVING CHARACTER 'A' IN THEIR NAMES IN EACH JOB
 --->db.emp.aggregate(
     [
         {
@@ -116,4 +116,31 @@ WHO SALARY IN GREATER THAN 2000 IN EACH DEPT
 )
 
 8. WAQTD NUMBER OF EMPLOYEES WITH THEIR MAXIMUM SALARIES IN EACH JOB
---->
+--->db.emp.aggregate([
+    {
+        $group:{
+            _id:"$job",
+            count:{$sum:1},
+            max_sal:{$max:"$sal"}
+        }
+    }
+]);
+
+9.WAQTD MAXIMUM SALARIES GIVEN TO AN EMPLOYEE WORKING IN EACH DEPT
+--->db.emp.aggregate([
+    {
+        $group:{
+            _id:"$deptno",
+            max_sal:{$max:"$sal"}
+        }
+    }
+])
+10.WAQTD NUMBER OF TIMES THE SALARIES ARE PRESENT  IN EMPLOYEE TABLE 
+--->db.emp.aggregate([
+    {
+        $group:{
+            _id:"$sal",
+            count:{$sum:1}
+        }
+    }
+])

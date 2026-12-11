@@ -1,0 +1,151 @@
+Having Clause
+1.WAQTD DNO AND NUMBER OF EMP WORKING IN EACH DEPT IF THERE ARE ATLEAST 2 CLERKS IN EACH DEPT 
+--->db.emp.aggregate([
+  {
+    $match: { job: "CLERK" }
+  },
+  {
+    $group: {
+      _id: "$deptno",
+      count: { $sum: 1 }
+    }
+  },
+  {
+    $match: { count: { $gte: 2 } }
+  }
+])
+
+2.WAQTD DNO AND TOTAL SAALARY NEEDED TO PAY ALL EMP IN EACH DEPT IF THERE ARE ATLEAST 4 EMP IN EACH DEPT 
+--->db.emp.aggregate([
+  {
+    $group: {
+      _id: "$deptno",
+      totalSalary: { $sum: "$sal" },
+      count: { $sum: 1 }
+    }
+  },
+  {
+    $match: { count: { $gte: 4 } }
+  }
+])
+
+3.WAQTD NUMBER OF EMP EARNING SAL MORE THAN 1200 IN EACH JOB 
+AND THE TOTAL SAL NEEDED TO PAY EMP OF EACH JOB MUST EXCEES 3800
+--->db.emp.aggregate([
+  {
+    $match: { sal: { $gt: 1200 } }
+  },
+  {
+    $group: {
+      _id: "$job",
+      count: { $sum: 1 },
+      totalSalary: { $sum: "$sal" }
+    }
+  },
+  {
+    $match: { totalSalary: { $gt: 3800 } }
+  }
+])
+
+4.WAQTD DEPTNO AND NUMBER OF EMP WORKING ONLY IF THERE ARE 2 EMP WORKING IN EACH DEPT AS MANAGER .
+--->db.emp.aggregate([
+  {
+    $match: { job: "MANAGER" }
+  },
+  {
+    $group: {
+      _id: "$deptno",
+      count: { $sum: 1 }
+    }
+  },
+  {
+    $match: { count: 2 }
+  }
+])
+
+5.WAQTD JOB AND MAX SAL OF EMP IN EACH JOB IF THE MAX SAL EXCEEDS 2600
+--->db.emp.aggregate([
+  {
+    $group: {
+      _id: "$job",
+      maxSalary: { $max: "$sal" }
+    }
+  },
+  {
+    $match: { maxSalary: { $gt: 2600 } }
+  }
+])
+
+6.WAQTD THE SALARIES WHICH ARE REPEATED IN EMP TABLE
+--->db.emp.aggregate([
+  {
+    $group: {
+      _id: "$sal",
+      count: { $sum: 1 }
+    }
+  },
+  {
+    $match: { count: { $gt: 1 } }
+  }
+])
+
+7.WAQTD THE HIREDATE WHICH ARE DUPLICATED IN EMP TABLE 
+--->db.emp.aggregate([
+  {
+    $group: {
+      _id: "$hiredate",
+      count: { $sum: 1 }
+    }
+  },
+  {
+    $match: { count: { $gt: 1 } }
+  }
+])
+
+8.WAQTD AVG SALARY OF EACH DEPT IF AVG SAL IS LESS THan 3000	
+--->db.emp.aggregate([
+  {
+    $group: {
+      _id: "$deptno",
+      avgSalary: { $avg: "$sal" }
+    }
+  },
+  {
+    $match: { avgSalary: { $lt: 3000 } }
+  }
+])
+
+9.WAQTD DEPTNO IF THERE ARE ATLEAST 3 EMP IN EACH DEPT WHOS NAME HAS CHAR 'A' OR 'S' .
+--->db.emp.aggregate([
+  {
+    $match: {
+      ename: { $regex: "[AS]", $options: "i" }
+    }
+  },
+  {
+    $group: {
+      _id: "$deptno",
+      count: { $sum: 1 }
+    }
+  },
+  {
+    $match: { count: { $gte: 3 } }
+  }
+])
+
+10.WAQTD MIN AND MAX SALARIES OF EACH JOB IF MIN SAL IS MORE THAN 1000 AND MAX SAL IS LESS THAN 5000.
+--->db.emp.aggregate([
+  {
+    $group: {
+      _id: "$job",
+      minSalary: { $min: "$sal" },
+      maxSalary: { $max: "$sal" }
+    }
+  },
+  {
+    $match: {
+      minSalary: { $gt: 1000 },
+      maxSalary: { $lt: 5000 }
+    }
+  }
+])

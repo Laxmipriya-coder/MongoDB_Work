@@ -50,7 +50,7 @@ db.emp.aggregate(
 )
 
 1. WAQTD NUMBER OF EMPLOYEES GETTING SALARY LESS THAN 2000 IN DEPTNO 10
---->db.emp.aggregate(
+--->db.emp.aggregate([
     {
         $match:{
             deptno:10,
@@ -63,14 +63,10 @@ db.emp.aggregate(
             count:{$sum:1}
         }
     }
-)
-
-or
-
---->
+])
 
 2. WAQTD TOTAL SALARY NEEDED TO PAY EMPLOYEES WORKING AS CLERK
---->db.emp.aggregate(
+--->db.emp.aggregate([
     {
         $match:{
             job:"clerk"
@@ -82,7 +78,7 @@ or
             total_sal:{$sum:"$sal"}
         }
     }
-)
+])
 
 3. WAQTD AVERAGE SALARY NEEDED TO PAY ALL EMPLOYEES
 --->db.emp.aggregate(
@@ -296,12 +292,4 @@ L's IN THEIR NAMES
 )
 
 17.WAQTD NUMBER OF DISTINCT SALARIES PRESENT IN EMPLOYEE TABLE
---->db.emp.aggregate(
-    [
-        {
-            $match:{
-                
-            }
-        }
-    ]
-)
+--->
