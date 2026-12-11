@@ -65,6 +65,7 @@ db.emp.aggregate(
     }
 ])
 
+
 2. WAQTD TOTAL SALARY NEEDED TO PAY EMPLOYEES WORKING AS CLERK
 --->db.emp.aggregate([
     {
@@ -97,15 +98,21 @@ db.emp.aggregate(
 
 5. WAQTD NUMBER OF EMPLOYEES WORKING AS CLERK OR MANAGER
 --->db.emp.aggregate([
-    {$match:{
-        $or:[
-            {job:"clerk"},
-            {job:"manager"}
-        ]
-    }},
-    {$group:
-    {_id:null,count:{$sum:1}}}
-]);
+    {
+        $match:{
+            $or:[
+                {job:"clerk"},
+                {job:"manager"}
+            ]
+        }
+    },
+    {
+        $group:{
+            _id:null,
+            count:{$sum:1}
+        }
+    }
+])
 
 6.WAQTD TOTAL SALARY NEEDED TO PAY EMPLOYEES HIRED IN FEB
 --->db.emp.aggregate([
@@ -122,6 +129,29 @@ db.emp.aggregate(
             totalSalary: { $sum: "$sal" }
         }
     }
+])
+
+--->db.emp.aggregate([{
+    $project:{
+        _id:0,
+        ename:1,
+        hiredate:1,
+        sal:1
+    }
+},{
+    $match:{
+        $expr:{
+            $ne:[{$year:"$hiredate"},1982]
+        }
+    }
+},
+{
+    $group:{
+        _id:null,
+        total_sal:{$sum:"$sal"},
+        count:{$sum:1}
+    }
+},
 ])
 
 7.WAQTD NUMBER OF EMPLOYEES REPORTING TO 7839 (MGR)
@@ -293,3 +323,17 @@ L's IN THEIR NAMES
 
 17.WAQTD NUMBER OF DISTINCT SALARIES PRESENT IN EMPLOYEE TABLE
 --->
+
+
+
+
+db.emp.aggregate([
+    {$match:{
+        deptno:10,
+        {sal:{$lt:2000}}
+    }},
+    {$group:{
+        _id:0,
+        count:{$sal:1}
+    }}
+])

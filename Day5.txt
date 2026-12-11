@@ -1,10 +1,6 @@
-1. WAQTD employee name, job and annual salary of all employees.Display the calculated field as annual_salary.
---->db.emp.find({},{_id:0,ename:1,job:1,annual_salary:{$multiply:["$sal",12]}});
+### LOGICAL OPERATOR ###
+1.WAQTD DETAILS OF THE EMPLOYEES WORKING AS CLERK AND EARNING LESS THAN 1500
+--->db.emp.find({job:"clerk",sal:{$lt:1500}},{_id:0})
 
-2.WAQTD employee number, employee name and half of their salary. Display the calculated field as half_salary.
-
-
-3.WAQTD employee name, hiredate and salary after adding an annual bonus of 2000. Display the calculated field as salary_with_bonus. 
-
-
-4.WAQTD employee number, job and salary after a hike of 10%. Display the calculated field as hiked_salary
+2.WAQTD NAME AND HIREDATE OF THE EMPLOYEES WORKING AS  MANAGER IN DEPT 30 
+--->
