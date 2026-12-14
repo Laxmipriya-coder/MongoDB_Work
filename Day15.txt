@@ -1,0 +1,77 @@
+JOINS
+In MongoDB, Joins are used to combine data from two or more collections based on a related field.
+-------------------------------------------------------------
+$lookup
+one collection -  student
+db.student.find();
+[
+  { _id: 1, name: 'laxmi', courseId: 101 },
+  { _id: 2, name: 'rahul', courseId: 102 },
+  { _id: 3, name: 'smita', courseId: 103 }
+]
+
+one collection  - course
+
+db.course.find();
+[ { _id: 101, cousre: 'MERN Stack' }, { _id: 102, course: 'Java' } ]
+
+
+db.student.aggregate([
+    {
+        $lookup:{
+            from:"course",
+            localField:"courseId",
+            foreignField:"_id",
+            as:"courseDetails"
+        }
+    }
+])
+
+
+
+WAQTD THE EMPLOYEE NAME AND THERE DEPT NAME
+--->db.emp.aggregate([
+    {
+        $lookup:{
+            from:"dept",
+            localField:"deptno",
+            foreignField:"deptno",
+            as:"details"
+        }
+    }
+])
+
+WAQTD EMP NAME AND DEPT NAME
+--->db.emp.aggregate([
+    {
+        $lookup:{
+            from:"dept",
+            localField:"deptno",
+            foreignField:"deptno",
+            as:"details"
+        }
+    },
+    {
+        $project:{
+            _id:0,
+            ename:1,
+            dname:"$details.dname"
+        }
+    }
+])
+
+
+
+//$unWind
+ db.emp.aggregate([{$lookup:{
+  from:"dept",localField:"deptno",foreignField:"deptno",as:"details"
+}},{
+  $unwind:"$details"
+},{
+  $project:{_id:0,ename:1,dname:"$details.dname"}
+}])
+
+
+
+//qustions---->
+//waqtd ename,dname, whose ename and dname ends with "h" or "g" or "s"
