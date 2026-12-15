@@ -74,4 +74,135 @@ WAQTD EMP NAME AND DEPT NAME
 
 
 //qustions---->
-//waqtd ename,dname, whose ename and dname ends with "h" or "g" or "s"
+WAQTD ENAME, DNAME, WHOSE ENAME AND DNAME ENDS WITH "H" OR "G" OR "S"
+--->db.emp.aggregate([
+    {
+        $lookup:{
+            from:"dept",
+            localField:"deptno",
+            foreignField:"deptno",
+            as:"details"
+        }
+    },
+    {
+        $unwind:"$details" 
+    },
+    {
+        $match: {
+            $or: [
+                { ename: /h$/ , "details.dname": /h$/ },
+                { ename: /g$/ , "details.dname": /g$/ },
+                { ename: /s$/ , "details.dname": /s$/ }
+            ]
+        }
+    },
+    {
+        $project:{
+            _id:0,
+            ename:1,
+            dname:"$details.dname"
+        }
+    }
+])
+
+
+WAQTD ENAME AND DNAME LOC ALL 3 ENDS WITH S 
+--->db.emp.aggregate([
+    {
+        $lookup:{
+            from:"dept",
+            localField:"deptno",
+            foreignField:"deptno",
+            as:"details"
+        }
+    },
+    {
+        $unwind:"$details" 
+    },
+    {
+        $match: {
+            ename: /s$/ , 
+            "details.dname": /s$/, 
+            "details.loc": /s$/ 
+            }
+    },
+    {
+        $project:{
+            _id:0,
+            ename:1,
+            dname:"$details.dname",
+            loc:"$details.loc"
+        }
+    }
+])
+
+
+
+WAQTD ENAME LOC AND DNAME WHOSE ENAME, DNAME LOC ENDS WITH VOWELS
+db.emp.aggregate([
+    {
+        $lookup:{
+            from:"dept",
+            localField:"deptno",
+            foreignField:"deptno",
+            as:"details"
+        }
+    },
+    {
+        $unwind:"$details" 
+    },
+    {
+        $match:{
+            $and:[
+                {ename:/^[aeiou]/},
+                {"details.dname":/^[aeiou]/},
+                {"details.loc":/^[aeiou]/}
+            ]
+        }
+    },
+    {
+        $project:{
+            _id:0,
+            ename:1,
+            dname:"$details.dname",
+            loc:"$details.loc"
+        }
+    }
+]) 
+
+WAQTD DNAME AND LOC OF A EMPLOYEE WHOSE IS GETTINGG 3RD MAXIMUM SALARY
+--->db.emp.aggregate([
+    {
+        $sort: {
+            sal: -1
+        }
+    },
+    {
+        $skip: 2
+    },
+    {
+        $limit: 1
+    },
+    {
+        $lookup: {
+            from: "dept",
+            localField: "deptno",
+            foreignField: "deptno",
+            as: "details"
+        }
+    },
+    {
+        $unwind: "$details"
+    },
+    {
+        $project: {
+            _id: 0,
+            sal:1,
+            ename:1,
+            dname: "$details.dname",
+            loc: "$details.loc"
+        }
+    }
+])
+
+

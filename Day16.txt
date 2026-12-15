@@ -1,0 +1,12 @@
+$UNSET
+It will remove the particular field 
+db.student.updateOne(
+    {
+        ename:"smita"
+    },
+    {
+        $unset:{
+            courseId:1
+        }
+    }
+)
