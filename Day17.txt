@@ -1,0 +1,145 @@
+SELF JOINS
+-----------------------------
+1.WAQTD NAME OF THE EMPLOYEE AND HIS MANAGER'S NAME IF EMPLOYEE IS WORKING 
+AS CLERK
+--->db.emp.aggregate([
+     {
+        $match:{
+            job:"clerk"
+        }
+    },{
+        $lookup:{
+            from:"emp",
+            localField:"mgr",
+            foreignField:"empno",
+            as:"manager"
+        }
+    },
+    {
+        $unwind:"$manager"
+    },
+    {
+        $project:{
+            ename:1,
+            _id:0,
+            managerName:"$manager.ename"
+        }
+    }
+])
+
+2.WAQTD NAME OF THE EMPLOYEE AND MANAGER'S DESIGNATION IF MANAGER
+WORKS IN DEPT 10 OR 20
+--->db.emp.aggregate([
+    {
+        $lookup: {
+            from: "emp",
+            localField: "mgr",
+            foreignField: "empno",
+            as: "manager"
+        }
+    },
+    {
+        $unwind: "$manager"
+    },
+    {
+        $match: {
+            "manager.deptno": { $in: [10, 20] }
+        }
+    },
+    {
+        $project: {
+            _id: 0,
+            ename: 1,
+            deptno:1,
+            managerJob: "$manager.job"
+        }
+    }
+])
+
+3.WAQTD NAME OF THE EMP AND MANAGERS SALARY IF EMPLOYEE AND 
+MANAGER BOTH EARN MORE THAN 2300
+--->db.emp.aggregate([
+    {
+        $lookup:{
+            from:"emp",
+            localField:"mgr",
+            foreignField:"empno",
+            as:"manager"
+        }
+    },
+    {
+        $unwind:"$manager"
+    },
+    {
+        $match:{
+            $and:[
+                {sal:{$gt:2000}},
+                {"manager.sal":{$gt:2000}}
+            ]
+        }
+    },{
+        $project:{
+            ename:1,
+            _id:0,
+            sal:1,
+            managersal:"$manager.sal"
+        }
+    }
+])
+
+4.WAQTD EMP NAME AND MANAGER'S HIREDATE IF EMPLOYEE WAS HIRED 
+BEFORE1982
+--->db.emp.aggregate([
+    {
+        $lookup:{
+            from:"emp",
+            localField:"mgr",
+            foreignField:"empno",
+            as:"manager"
+        }
+    },
+    {
+        $unwind:"$manager"
+    },
+    {
+        $match:{
+            hiredate:{$lt:ISODate("1982-01-01")}
+        }
+    },
+    {
+        $project:{
+            ename:1,
+            _id:0,
+            managerHiredate:"$manager.hiredate"
+        }
+    }
+])
+
+5.WAQTD EMP NAME AND MANAGER'S COMM 
+IF EMPLOYEE WORKS AS SALESMAN AND MANAGER WORKS IN DEPT 30
+--->db.emp.aggregate([
+    {
+        $lookup:{
+            from:"emp",
+            localField:"mgr",
+            foreignField:"empno",
+            as:"manager"
+        }
+    },
+    {
+        $unwind:"$manager"
+    },
+    {
+        $match:{
+           job:{ $in: ["salesman", "manager"] },
+           deptno:30 
+        }
+    },{
+        $project:{
+            _id:0,
+            ename:1,
+            managerComm:"$manager.comm"
+        }
+    }
+])
+
