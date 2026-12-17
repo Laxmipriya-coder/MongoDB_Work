@@ -1,0 +1,315 @@
+Array Update Operator
+-----------------------------------
+In MongoDB, Array Update Modifiers are used with $push and $addToSet to control how elements are inserted, positioned, sorted, and limited inside an array.
+
+Let's understand each one with simple examples.
+1. $each – Insert multiple elements
+It allows you to add multiple elements to an array in a single update.
+
+Example:
+
+Suppose we have this document:
+{
+  name: "Laxmi",
+  skills: ["HTML", "CSS"]
+}
+Query:
+db.users.updateOne(
+  { name: "Laxmi" },
+  {
+    $push: {
+      skills: {
+        $each: ["JavaScript", "React", "Node.js"]
+      }
+    }
+  }
+)
+Output:
+{
+  name: "Laxmi",
+  skills: ["HTML", "CSS", "JavaScript", "React", "Node.js"]
+}
+Remember: $each adds multiple values at once.
+2. $position – Insert at a specific index
+It specifies the position where new elements should be inserted.
+
+Example:
+db.users.updateOne(
+  { name: "Laxmi" },
+  {
+    $push: {
+      skills: {
+        $each: ["MongoDB"],
+        $position: 1
+      }
+    }
+  }
+)
+Output:
+["HTML", "MongoDB", "CSS"]
+Remember: $position: 1 inserts the element at index 1.
+3. $slice – Limit array size
+It limits the number of elements stored in an array after $push.
+
+Example:
+db.users.updateOne(
+  { name: "Laxmi" },
+  {
+    $push: {
+      skills: {
+        $each: ["Express", "PostgreSQL"],
+        $slice: -3
+      }
+    }
+  }
+)
+Output: Only the last 3 elements are retained.
+["MongoDB", "Express", "PostgreSQL"]
+Remember:
+- $slice: 3 → Keep the first 3 elements.
+- $slice: -3 → Keep the last 3 elements.
+4. $sort – Sort array elements
+It sorts elements inside an array after adding new elements using $push.
+
+Example:
+db.students.updateOne(
+  { name: "Laxmi" },
+  {
+    $push: {
+      marks: {
+        $each: [85, 95],
+        $sort: 1
+      }
+    }
+  }
+)
+Output:
+{
+  name: "Laxmi",
+  marks: [75, 85, 90, 95]
+}
+- $sort: 1 → Ascending order.
+- $sort: -1 → Descending order.
+Quick revision for interviews
+Modifier	Purpose
+$each	Add multiple elements
+$position	Insert at a particular index
+$slice	Limit array size
+$sort	Sort array elements
+Important: Difference between $push and $addToSet
+$push	$addToSet
+Allows duplicate values	Prevents duplicate values
+Adds elements to array	Adds only values not already present
+Supports $each, $position, $slice, $sort	Supports $each
+Practice question:
+
+Suppose you have:
+{
+  name: "Laxmi",
+  skills: ["HTML", "CSS", "JavaScript"]
+}
+How will you add "React" and "Node.js" at the beginning of the array using $push?
+
+Try writing the query. I'll check your answer.
+$slice explqain with example
+MongoDB $slice Modifier
+In MongoDB, $slice is used with $push to limit the number of elements stored in an array.
+
+It decides how many elements should remain in the array after inserting new elements.
+
+There are two important cases:
+1. $slice: 3 – Keep the first 3 elements
+Suppose our document is:
+{
+  name: "Laxmi",
+  marks: [70, 80, 90]
+}
+Now execute:
+db.students.updateOne(
+  { name: "Laxmi" },
+  {
+    $push: {
+      marks: {
+        $each: [95, 100],
+        $slice: 3
+      }
+    }
+  }
+)
+Step-by-step:
+1. Original array: [70, 80, 90]
+2. Add new elements: [70, 80, 90, 95, 100]
+3. $slice: 3 keeps only the first 3 elements.
+Final output
+{
+  name: "Laxmi",
+  marks: [70, 80, 90]
+}
+2. $slice: -3 – Keep the last 3 elements
+Suppose the original array is:
+{
+  name: "Laxmi",
+  marks: [70, 80, 90]
+}
+Query:
+db.students.updateOne(
+  { name: "Laxmi" },
+  {
+    $push: {
+      marks: {
+        $each: [95, 100],
+        $slice: -3
+      }
+    }
+  }
+)
+Step-by-step:
+1. Original array: [70, 80, 90]
+2. Add new elements: [70, 80, 90, 95, 100]
+3. $slice: -3 keeps only the last 3 elements.
+Final output
+{
+  name: "Laxmi",
+  marks: [90, 95, 100]
+}
+Difference between positive and negative $slice
+Syntax	Meaning
+$slice: 2	Keep first 2 elements
+$slice: 3	Keep first 3 elements
+$slice: -2	Keep last 2 elements
+$slice: -3	Keep last 3 elements
+Easy trick to remember
+- Positive value (+) → Keep elements from the beginning.
+- Negative value (-) → Keep elements from the end.
+Important: $slice does not sort the array. It only limits the number of elements.
+Practice question
+Given this array:
+numbers: [10, 20, 30, 40, 50]
+After adding [60, 70], what will be the output of $slice: -4?
+Choose your answer:
+[10, 20, 30, 40]
+[40, 50, 60, 70]
+[30, 40, 50, 60]
+Check answer
+$sort explain\
+MongoDB $sort Modifier
+In MongoDB, $sort is used with $push to sort elements inside an array after adding new elements.
+
+It can sort values in ascending or descending order.
+
+There are two types:
+1. $sort: 1 → Ascending order (smallest to largest).
+2. $sort: -1 → Descending order (largest to smallest).
+1. $sort: 1 – Ascending order
+Suppose we have this document:
+{
+  name: "Laxmi",
+  marks: [80, 60, 90]
+}
+Now we want to add 70 and 95 and sort all marks.
+
+Query:
+db.students.updateOne(
+  { name: "Laxmi" },
+  {
+    $push: {
+      marks: {
+        $each: [70, 95],
+        $sort: 1
+      }
+    }
+  }
+)
+Step-by-step:
+1. Original array: [80, 60, 90]
+2. Add new values: [80, 60, 90, 70, 95]
+3. Apply $sort: 1.
+Final output
+{
+  name: "Laxmi",
+  marks: [60, 70, 80, 90, 95]
+}
+2. $sort: -1 – Descending order
+Suppose the original array is:
+{
+  name: "Laxmi",
+  marks: [80, 60, 90]
+}
+Query:
+db.students.updateOne(
+  { name: "Laxmi" },
+  {
+    $push: {
+      marks: {
+        $each: [70, 95],
+        $sort: -1
+      }
+    }
+  }
+)
+Step-by-step:
+1. Original array: [80, 60, 90]
+2. Add new values: [80, 60, 90, 70, 95]
+3. Apply $sort: -1.
+Final output
+{
+  name: "Laxmi",
+  marks: [95, 90, 80, 70, 60]
+}
+3. $sort with an array of objects
+You can also sort objects based on a particular field.
+
+Suppose:
+{
+  name: "Laxmi",
+  students: [
+    { name: "Rahul", marks: 70 },
+    { name: "Priya", marks: 90 },
+    { name: "Amit", marks: 80 }
+  ]
+}
+Query:
+db.students.updateOne(
+  { name: "Laxmi" },
+  {
+    $push: {
+      students: {
+        $each: [
+          { name: "Ravi", marks: 85 }
+        ],
+        $sort: { marks: 1 }
+      }
+    }
+  }
+)
+Output:
+students: [
+  { name: "Rahul", marks: 70 },
+  { name: "Amit", marks: 80 },
+  { name: "Ravi", marks: 85 },
+  { name: "Priya", marks: 90 }
+]
+Here:
+- { marks: 1 } → Sort by marks ascending.
+- { marks: -1 } → Sort by marks descending.
+Quick revision
+Syntax	Meaning
+$sort: 1	Ascending order
+$sort: -1	Descending order
+$sort: {marks: 1}	Sort objects by marks ascending
+$sort: {marks: -1}	Sort objects by marks descending
+Important points:
+- $sort is used with $push.
+- $each is required when using $sort.
+- $sort sorts the entire array, not just newly inserted elements.
+- It does not remove duplicate values.
+Practice question
+Given:
+marks: [40, 80, 60, 90]
+You add [50, 100] using $push and $sort: -1.
+
+What will be the final output?
+[100, 90, 80, 60, 50, 40]
+[40, 50, 60, 80, 90, 100]
+[100, 50, 40, 90, 80, 60]
+Submit answer
