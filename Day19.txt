@@ -1,0 +1,57 @@
+Array Update Operator
+--------------------------
+db.std.insertMany([
+    {_id:101,name:"priya",skills:["html","css","javascript"]},
+    {_id:102,name:"rahul",skills:["java","html","javascript"]}
+])
+
+1.$push:
+----------------
+--->db.std.updateOne(
+    {name:"priya"},
+    {$push:{
+        skills:"python"
+    }}
+)
+
+2.$pop
+--------------------------
+--->db.std.updateOne(
+    {name:"rahul"},
+    {$pop:{
+        skills:1
+    }}
+)
+
+3.$pull
+------------------------------
+--->db.std.updateOne(
+    {name:'priya'},
+    {
+        $pull:{
+            skills:'css'
+        }
+    }
+)
+
+4.$pullAll
+------------------------------
+--->db.std.updateOne(
+    {name:'priya'},
+    {
+        $pullAll:{
+            skills:['html','python']
+        }
+    }
+)
+
+5.$addToSet
+-----------------------------
+--->db.std.updateOne(
+    {name:'priya'},
+    {
+        $addToSet:{
+            skills:'html','python'
+        }
+    }
+)
