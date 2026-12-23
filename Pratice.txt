@@ -1,0 +1,33 @@
+WAQTD TO FIND THE 2ND MAX SALARY
+--->db.emp.aggregate([{
+    $sort:{$sal:-1}
+},
+{
+    $skip:1
+},
+{
+    $limit:1
+}])
+
+WAQTD THE 2ND MIN SALARY
+--->db.emp.aggregate([
+    {
+        $sort:{$sal:1}
+    },
+    {
+        $skip:1
+    },
+    {
+        $limit:1
+    }
+])
+
+
+Scalling
+-----------------------------------------------
+Scalling means improves the database capacity to store data,user efficiently without affecting their performance
+
+In MongoDB Scalling are of two types
+1. Vertical Scalling
+2. Horizontal Scalling
+
